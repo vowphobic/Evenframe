@@ -28,13 +28,21 @@ Every update is signed. The app refuses a file that was altered, is older, or wa
 
 A **gaming session** (Gaming page) switches the power plan and moves the background apps you chose to efficiency mode while a game runs. It ends when the game closes. If Evenframe is interrupted, the next start puts things back.
 
+**Display** sets the resolution, refresh rate and true stretch (1440 x 1080, 1280 x 960 and others, filling the whole screen without black bars), plus shadows, brightness, contrast, warmth and NVIDIA digital vibrance for each monitor. Each game can have its own resolution and colors, which go back when it closes.
+
+![The Display page](docs/display.png)
+
+- A new resolution goes back by itself after 15 seconds unless you keep it.
+- Set the game to the same resolution, full screen. Some games, such as VALORANT, add their own black bars at 4:3 sizes; Evenframe does not work around that.
+- Colors stay on while Evenframe runs and do not work with HDR. Vibrance needs an NVIDIA card.
+
 **Stability** reads the shutdowns, hardware errors and app crashes Windows recorded in the last 60 days and lists what to check first. While Evenframe runs, it warns when memory, space on the Windows drive or the graphics card's temperature is close to its limit. After a crash it offers to undo changes made in the three days before. It cannot stop a power cut or a failing part.
 
 ## If something goes wrong
 
 - Undo one change or all of them on the **Restore** page.
 - If the window does not open: press Win+R and run `evenframe --undo-all`.
-- If the picture is lost after a refresh rate change: Win+Ctrl+Shift+B, or start Windows in safe mode and undo there.
+- If the picture is lost after a resolution or refresh rate change: wait 15 seconds, then try Win+Ctrl+Shift+B, or start Windows in safe mode and undo there.
 - If Windows itself misbehaves: run `rstrui` and choose the restore point named Evenframe, if you made one.
 
 The uninstaller offers to put back every Windows setting Evenframe changed.
