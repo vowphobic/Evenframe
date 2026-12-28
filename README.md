@@ -2,7 +2,7 @@
 
 A Windows optimizer for gaming PCs that measures instead of promising. It applies only settings with a documented effect, saves the old value first, checks that Windows accepted the new one, and can put everything back.
 
-**[Download the latest version](https://github.com/vowphobic/Evenframe/releases/latest)**
+**[Website](https://vowphobic.github.io/Evenframe/)** · **[Download the latest version](https://github.com/vowphobic/Evenframe/releases/latest)**
 
 ![The Evenframe dashboard in both themes](docs/dashboard.png)
 
@@ -36,11 +36,22 @@ A **gaming session** (Gaming page) switches the power plan and moves the backgro
 - Set the game to the same resolution, full screen. Some games, such as VALORANT, add their own black bars at 4:3 sizes; Evenframe does not work around that.
 - Colors stay on while Evenframe runs and do not work with HDR. Vibrance needs an NVIDIA card.
 
+**Controls** has Snap Tap, macros and hotkeys.
+
+![The Controls page](docs/red.png)
+
+- **Snap Tap**: when you hold one direction and press the opposite one, the new one counts at once. Works on any keyboard, with keys you choose.
+- **Macros** press keys or clicks while you hold a key, until you press it again, or once. At most 50 presses a second. They never send the Windows, Alt, Esc, Delete or function keys.
+- **Hotkeys** for Snap Tap, macros, true stretch, colors and the window. Ctrl+Alt+End stops Snap Tap and all macros.
+- Both start switched off and work only while one of your games is in front, unless you choose every program.
+- Some games ban or punish macros or Snap Tap. Evenframe switches both off while the ones listed on the page run, such as Counter-Strike 2, VALORANT, Fortnite and Call of Duty. The list cannot cover every game, and each Roblox experience has its own rules, so check first.
+- It uses normal Windows functions, no driver, and does not hide itself from anti-cheat software.
+
 **Stability** reads the shutdowns, hardware errors and app crashes Windows recorded in the last 60 days and lists what to check first. While Evenframe runs, it warns when memory, space on the Windows drive or the graphics card's temperature is close to its limit. After a crash it offers to undo changes made in the three days before. It cannot stop a power cut or a failing part.
 
 ## If something goes wrong
 
-- Undo one change or all of them on the **Restore** page.
+- Undo one change or all of them on the **Restore** page, or press **Reset to default** to undo everything and clear your settings.
 - If the window does not open: press Win+R and run `evenframe --undo-all`.
 - If the picture is lost after a resolution or refresh rate change: wait 15 seconds, then try Win+Ctrl+Shift+B, or start Windows in safe mode and undo there.
 - If Windows itself misbehaves: run `rstrui` and choose the restore point named Evenframe, if you made one.

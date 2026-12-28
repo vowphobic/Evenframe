@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evenframe: PC optimizer for games, with true stretch and Snap Tap</title>
+<meta name="description" content="Free Windows optimizer for gaming PCs. True stretch, color, Snap Tap, macros and tested Windows settings. Every change can be undone.">
+<meta property="og:title" content="Evenframe"><meta property="og:description" content="Free Windows optimizer for gaming PCs. Every change can be undone.">
+<meta property="og:image" content="https://vowphobic.github.io/Evenframe/red.png"><meta property="og:url" content="https://vowphobic.github.io/Evenframe/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0485a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5H21V16H3ZM12 16V20M8 20H16'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#09090b;--side:#0c0c0e;--card:#131316;--line:#27272b;--line2:#3a3a40;--text:#f6f6f8;--dim:#b4b4bc;--faint:#8a8a94;--accent:#d42f42;--hover:#e03c50;--bright:#f0485a;--soft:#ffa3ad;--on:#4a1920;color-scheme:dark}
+:root[data-theme=purple]{--accent:#7443dc;--hover:#8153e6;--bright:#a67cff;--soft:#cdb6ff;--on:#2f1f55}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.4vw,5.1rem);font-weight:700}h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:700}h3{font-size:1.12rem;font-weight:600;letter-spacing:-.005em;line-height:1.35}
+p{margin:0;color:var(--dim);text-wrap:pretty}a{color:var(--soft);text-underline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}section{padding:clamp(64px,9vw,118px) 0}
+:focus-visible{outline:2px solid var(--bright);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:8px;border:1px solid var(--line2);background:#1b1b1e;color:var(--text);font-family:inherit;font-weight:600;font-size:1rem;line-height:1;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#242428}.btn.go{background:var(--accent);border-color:var(--bright);color:#fff}.btn.go:hover{background:var(--hover)}.btn svg,.brand svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-weight:600;margin-right:auto}.brand svg{color:var(--bright)}
+nav{display:flex;gap:26px}nav a{color:var(--dim);text-decoration:none;font-size:.95rem}nav a:hover{color:var(--text)}header .btn{min-height:40px;padding:0 16px;font-size:.95rem}
+.hero{padding:clamp(56px,8vw,104px) 0 0}.hero p.lead{font-size:clamp(1.08rem,1.6vw,1.28rem);max-width:36em;margin:24px 0 32px}.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.meta{font-size:.92rem;color:var(--faint);margin-top:16px}
+.shot{margin-top:clamp(44px,6vw,76px)}.pick{display:flex;gap:8px;align-items:center;margin-bottom:14px;color:var(--faint);font-size:.92rem;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;gap:4px;background:var(--side);border:1px solid var(--line);border-radius:10px}.seg button{min-height:40px;padding:0 16px;border-radius:7px;border:1px solid transparent;background:none;color:var(--dim);font:inherit;font-size:.95rem;cursor:pointer}.seg button:hover{color:var(--text)}.seg button[aria-pressed=true]{background:var(--on);border-color:var(--accent);color:var(--text)}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:12px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,84px);align-items:center}.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two h2+p{margin:20px 0 26px}.note{font-size:.92rem;color:var(--faint);margin-top:18px}
+.screen{aspect-ratio:16/9;background:#000;border:10px solid #1b1b1e;border-radius:14px;outline:1px solid var(--line2);overflow:hidden}.screen svg{display:block;width:100%;height:100%;transform:scaleX(.75);transition:transform .55s cubic-bezier(.2,.8,.2,1)}.screen.full svg{transform:none}.stand{width:120px;height:18px;margin:0 auto;background:#1b1b1e;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.pad{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,34px)}.keys{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px 14px;align-items:center;max-width:430px}.keys span{color:var(--faint);font-size:.92rem;padding-right:8px}
+.key{height:58px;border-radius:9px;border:1px solid var(--line2);border-bottom-width:4px;background:#1b1b1e;color:var(--text);font-family:inherit;font-weight:600;font-size:1.15rem;line-height:1;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}button.key{cursor:pointer}.key.on{background:var(--accent);border-color:var(--bright);border-bottom-width:1px;transform:translateY(3px)}
+.track{position:relative;height:64px;margin:26px 0 20px;border-bottom:1px solid var(--line2)}.track i{position:absolute;left:0;bottom:0;width:26px;height:42px;border-radius:9px 9px 3px 3px;background:var(--bright);will-change:transform}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.say{min-height:1.6em;color:var(--text)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 56px;margin-top:44px}.list div{padding:22px 0;border-top:1px solid var(--line)}.list p{margin-top:5px;font-size:1rem}
+.band{background:var(--side);border-block:1px solid var(--line)}.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}ul.plain{list-style:none;margin:0;padding:0}ul.plain li{padding:17px 0;border-top:1px solid var(--line);color:var(--dim)}ul.plain li:first-child{border-top:0;padding-top:0}ul.plain b{color:var(--text);font-weight:600;display:block}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;padding:0 0 26px 54px;position:relative;color:var(--dim)}ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:var(--soft);font-weight:600}ol.steps b{color:var(--text);display:block;padding-top:3px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 34px 20px 0;font-weight:600;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:8px;top:27px;width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}details[open] summary::after{transform:translateY(5px) rotate(225deg)}details p{padding:0 40px 22px 0;max-width:46em}
+.end{text-align:left}.end .acts{margin-top:28px}footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--faint);font-size:.92rem}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer a{color:var(--dim)}
+@media(max-width:860px){nav{display:none}.two,.two.flip,.split{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:2}.shot img{width:900px;max-width:none}.shot .pan{overflow-x:auto;border-radius:12px}.key{height:54px}}
+@media(max-width:480px){.btn.go.big{width:100%;justify-content:center}.keys{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5H21V16H3ZM12 16V20M8 20H16"/></svg>Evenframe</a>
+  <nav aria-label="Page"><a href="#stretch">True stretch</a><a href="#snap">Snap Tap</a><a href="#safe">Safety</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+  <a class="btn go" data-dl href="https://github.com/vowphobic/Evenframe/releases/latest">Download</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Set up your PC for games. Undo any of it.</h1>
+  <p class="lead">Evenframe puts true stretch, colors, Snap Tap, macros and the Windows settings that actually matter in one small app. It saves your old settings before it changes anything.</p>
+  <div class="acts"><a class="btn go big" data-dl href="https://github.com/vowphobic/Evenframe/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V15M7 10.5L12 15.5L17 10.5M4.5 20H19.5"/></svg>Download for Windows</a><a class="btn" href="https://github.com/vowphobic/Evenframe">See it on GitHub</a></div>
+  <p class="meta" id="ver">Free. Windows 11 or Windows 10 (2004 or later), 64-bit.</p>
+  <div class="shot"><div class="pick"><span>Pick a theme</span><div class="seg" role="group" aria-label="Theme"><button data-t="red" aria-pressed="true">Black and red</button><button data-t="purple" aria-pressed="false">Black and purple</button></div></div>
+  <div class="pan"><img id="shot" src="red.png" width="1406" height="900" alt="The Controls page in Evenframe with Snap Tap, macros and a Stop all button"></div></div>
+</div></section>
+
+<section id="stretch"><div class="wrap two">
+  <div><h2>True stretch without black bars</h2><p>Pick 1440 x 1080, 1280 x 960 or another size and it fills the whole screen at your highest refresh rate. If the picture looks wrong, wait 15 seconds and it goes back by itself.</p>
+  <div class="seg" role="group" aria-label="Picture"><button data-s="0" aria-pressed="false">Black bars</button><button data-s="1" aria-pressed="true">Stretched</button></div>
+  <p class="note">Give each game its own resolution and colors. They switch back when the game closes. A few games, such as VALORANT, draw their own bars and will not stretch.</p></div>
+  <div><div class="screen full" id="screen"><svg viewBox="0 0 160 90" preserveAspectRatio="none" role="img" aria-label="A game scene that gets wider when stretched"><rect width="160" height="90" fill="#17171c"/><rect y="54" width="160" height="36" fill="#232329"/><path d="M0 54L46 30V54ZM160 54L112 26V54Z" fill="#2e2e36"/><path d="M46 30H112L112 54H46Z" fill="#1f1f25"/><path d="M12 62H40V84H12ZM122 60H146V80H122Z" fill="#3a3a44"/><path d="M12 62L40 84M40 62L12 84M122 60L146 80M146 60L122 80" stroke="#4b4b57" stroke-width="1"/><g fill="var(--bright)"><ellipse cx="80" cy="38" rx="4.6" ry="4.6"/><path d="M72.500 45H87.500V60H84.500V73H81V61H79V73H75.500V60H72.500Z"/></g></svg></div><div class="stand"></div></div>
+</div></section>
+
+<section id="snap" class="band"><div class="wrap two flip">
+  <div class="pad"><div class="row"><div class="seg" role="group" aria-label="Snap Tap"><button data-n="1" aria-pressed="true">Snap Tap on</button><button data-n="0" aria-pressed="false">Off</button></div><button class="btn" id="demo">Show me</button></div>
+    <div class="track" id="track"><i></i></div>
+    <div class="keys"><span>You hold</span><button class="key" data-k="a" aria-label="Hold A">A</button><button class="key" data-k="d" aria-label="Hold D">D</button><span>Game gets</span><div class="key" data-g="a">A</div><div class="key" data-g="d">D</div></div>
+    <p class="say note" id="say" aria-live="polite">Hold A, then press D as well.</p></div>
+  <div><h2>Snap Tap on the keyboard you already own</h2><p>Press the opposite direction and it counts at once, even if your other finger is still down. Try it with A and D on your keyboard.</p><p>Macros repeat keys or clicks while you hold a key, or until you press it again. Set your own hotkeys for all of it.</p>
+  <p class="note">Some games ban this. Evenframe turns it off by itself while Counter-Strike 2, VALORANT, Fortnite, Apex Legends, Call of Duty and others run.</p></div>
+</div></section>
+
+<section id="more"><div class="wrap"><h2>The rest of the toolbox</h2><div class="list">
+  <div><h3>Windows settings with a reason</h3><p>Scans your PC and lists what is worth changing, with the benefit and the trade-off for each.</p></div>
+  <div><h3>Before and after tests</h3><p>Measures your real frame rate and stutter. If the difference is too small to trust, it says so.</p></div>
+  <div><h3>Colors</h3><p>Shadows, brightness, contrast and warmth for each monitor, plus vibrance on NVIDIA cards.</p></div>
+  <div><h3>Gaming sessions</h3><p>Moves the background apps you choose aside while you play and puts everything back when you quit.</p></div>
+  <div><h3>Crash check</h3><p>Reads what Windows recorded about shutdowns and errors and tells you what to check first.</p></div>
+  <div><h3>Network tests</h3><p>Shows whether lag comes from your router, your provider or the game server.</p></div>
+</div></div></section>
+
+<section id="safe" class="band"><div class="wrap split">
+  <h2>Built so it does not break your PC</h2>
+  <ul class="plain"><li><b>Everything has a way back</b>Undo one change, undo all of them, or press Reset to default and start clean.</li><li><b>It checks its own work</b>After each change it asks Windows for the new value. If that did not work, the old one goes back.</li><li><b>No drivers and no game files</b>It never touches a game's files or memory, and it installs no driver.</li><li><b>Protection stays on</b>Windows Update, Defender, the firewall and Memory Integrity are left alone. No overclocking.</li><li><b>Macros have limits</b>At most 50 presses a second, never the Windows or Alt key, and no catching up after a freeze. Unless you choose otherwise, they work only while one of your games is in front.</li><li><b>Nothing is collected</b>No account and no tracking. On its own it only looks for updates on GitHub and pings 1.1.1.1 for the live ping. You can switch off both.</li></ul>
+</div></section>
+
+<section id="install"><div class="wrap split"><h2>Install it</h2><ol class="steps"><li><b>Download and open the installer</b>It is about 3 MB and asks for administrator approval once.</li><li><b>Windows may warn you</b>You can see "Windows protected your PC", because the app has no paid certificate. Check that the file came from this page or its GitHub page, then choose More info and Run anyway.</li><li><b>Updates come to you</b>Evenframe finds new versions and offers to install them. It only accepts files signed by its developer.</li></ol></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap split"><h2>Questions</h2><div>
+  <details><summary>Will it give me more FPS?</summary><p>It depends on your PC. If something is set up badly, fixing it can help a lot. If everything is already right, Evenframe tells you that instead of making up a number. Use the before and after test to see for yourself.</p></details>
+  <details><summary>Can I get banned?</summary><p>The Windows, display and color settings do not touch games. Macros and Snap Tap are against the rules in some games, so Evenframe switches them off while the ones on its list run. That list cannot cover every game. On Roblox, each experience has its own rules, so check first.</p></details>
+  <details><summary>Does it work with AMD or Intel graphics?</summary><p>It should, but so far it has only been tested on one PC with an AMD processor and an NVIDIA card. Vibrance works on NVIDIA only. Please report problems on GitHub.</p></details>
+  <details><summary>How do I get rid of it?</summary><p>Uninstall it like any other app. The uninstaller offers to put back every Windows setting it changed.</p></details>
+</div></div></section>
+
+<section class="band end"><div class="wrap"><h2>Try it. If you do not like it, reset it.</h2><div class="acts"><a class="btn go big" data-dl href="https://github.com/vowphobic/Evenframe/releases/latest">Download for Windows</a><a class="btn" href="https://github.com/vowphobic/Evenframe/issues">Report a problem</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>Evenframe is not affiliated with any game, NVIDIA, Intel or Microsoft.</span><span><a href="https://github.com/vowphobic/Evenframe/releases">All versions</a></span></div></footer>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const press=(sel,on)=>$$(sel).forEach(b=>b.setAttribute('aria-pressed',on(b)));
+function theme(t){document.documentElement.dataset.theme=t;$('#shot').src=t+'.png';press('[data-t]',b=>b.dataset.t===t);try{localStorage.theme=t}catch{}}
+$$('[data-t]').forEach(b=>b.onclick=()=>theme(b.dataset.t));try{if(localStorage.theme==='purple')theme('purple')}catch{}
+$$('[data-s]').forEach(b=>b.onclick=()=>{$('#screen').classList.toggle('full',b.dataset.s==='1');press('[data-s]',x=>x===b)});
+// The same rule the app uses: the last direction wins, and the other one comes back when you let go.
+const held={a:false,d:false},game={a:false,d:false},track=$('#track'),man=$('#track i');let snap=true,x=.5,raf=0,last=0,script=0;
+function key(k,down){const o=k==='a'?'d':'a';if(held[k]===down)return;held[k]=down;if(!snap){game[k]=down}else if(down){game[o]=false;game[k]=true}else{game[k]=false;if(held[o])game[o]=true}show()}
+function show(){for(const k of 'ad'){$(`[data-k=${k}]`).classList.toggle('on',held[k]);$(`[data-g=${k}]`).classList.toggle('on',game[k])}
+ const both=game.a&&game.d;$('#say').textContent=both?'Both keys at once cancel out. You stand still.':held.a&&held.d?`Last key wins. You move ${game.a?'left':'right'} at once.`:game.a||game.d?`Moving ${game.a?'left':'right'}. Now press ${game.a?'D':'A'} as well.`:'Hold A, then press D as well.';
+ if((game.a!==game.d)&&!raf){last=performance.now();raf=requestAnimationFrame(move)}}
+function place(){man.style.transform=`translateX(${x*(track.clientWidth-26)}px)`}
+function move(t){const dir=(game.d?1:0)-(game.a?1:0);x=Math.max(0,Math.min(1,x+dir*(t-last)/1500));last=t;place();raf=dir?requestAnimationFrame(move):0}
+function free(){key('a',false);key('d',false)}
+$$('[data-n]').forEach(b=>b.onclick=()=>{script++;free();snap=b.dataset.n==='1';press('[data-n]',y=>y===b);show()});
+$$('[data-k]').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{script++;b.setPointerCapture(e.pointerId);key(k,true)};b.onpointerup=b.onpointercancel=()=>key(k,false);b.oncontextmenu=e=>e.preventDefault()});
+let seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(!seen){script++;free()}}).observe(track);
+const kk=e=>({KeyA:'a',KeyD:'d'})[e.code];addEventListener('keydown',e=>{if(seen&&kk(e)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){script++;key(kk(e),true)}});addEventListener('keyup',e=>{if(kk(e))key(kk(e),false)});addEventListener('blur',free);
+$('#demo').onclick=async()=>{const me=++script,wait=ms=>new Promise(r=>setTimeout(r,ms));free();x=.7;place();for(const[k,d,ms]of[['a',true,650],['d',true,900],['d',false,650],['a',false,0]]){if(me!==script)return;key(k,d);await wait(ms)}};
+addEventListener('resize',place);place();show();
+fetch('https://api.github.com/repos/vowphobic/Evenframe/releases/latest').then(r=>r.ok?r.json():0).then(r=>{const f=r&&r.assets.find(a=>a.name.endsWith('.exe'));if(!f)return;$$('[data-dl]').forEach(a=>a.href=f.browser_download_url);$('#ver').textContent=`Free. Version ${r.tag_name.slice(1)}, ${(f.size/1048576).toFixed(1)} MB. Windows 11 or Windows 10 (2004 or later), 64-bit.`}).catch(()=>{});
+</script>
+</body></html>
