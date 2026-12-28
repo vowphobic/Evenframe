@@ -1,0 +1,57 @@
+# Evenframe
+
+A Windows optimizer for gaming PCs that measures instead of promising. It applies only settings with a documented effect, saves the old value first, checks that Windows accepted the new one, and can put everything back.
+
+**[Download the latest version](https://github.com/vowphobic/Evenframe/releases/latest)**
+
+![The Evenframe dashboard in both themes](docs/dashboard.png)
+
+## Install
+
+1. Download `Evenframe-Setup` from the [latest release](https://github.com/vowphobic/Evenframe/releases/latest) and run it.
+2. Windows may show "Windows protected your PC", because the installer has no paid code-signing certificate. Make sure the file came from this page, then choose **More info** and **Run anyway**.
+
+It needs Windows 11, or Windows 10 version 2004 or later, 64-bit, with .NET Framework 4.8. So far it has been tested on one PC (Windows 11, AMD processor, NVIDIA graphics card). Please [report problems](https://github.com/vowphobic/Evenframe/issues).
+
+## Updates
+
+Evenframe looks for a new version shortly after it starts and every 6 hours, but never while a game runs. When there is one, it offers to install it. Choose **Update now** and approve the Windows prompt; the app closes, updates and opens again. Your settings and change history stay.
+
+Every update is signed. The app refuses a file that was altered, is older, or was not released by the developer. You can switch the check off in Settings.
+
+## Daily use
+
+1. Open **Benchmarks** with your game running and press **Measure before**.
+2. Open **Optimize**, look through the list and apply what you want. Every change shows its old and new value first.
+3. Do the same thing in the game again and press **Measure after**. "Inconclusive" means the difference is no larger than normal variation between runs.
+4. If something got worse, undo it on **Restore**.
+
+A **gaming session** (Gaming page) switches the power plan and moves the background apps you chose to efficiency mode while a game runs. It ends when the game closes. If Evenframe is interrupted, the next start puts things back.
+
+**Stability** reads the shutdowns, hardware errors and app crashes Windows recorded in the last 60 days and lists what to check first. While Evenframe runs, it warns when memory, space on the Windows drive or the graphics card's temperature is close to its limit. After a crash it offers to undo changes made in the three days before. It cannot stop a power cut or a failing part.
+
+## If something goes wrong
+
+- Undo one change or all of them on the **Restore** page.
+- If the window does not open: press Win+R and run `evenframe --undo-all`.
+- If the picture is lost after a refresh rate change: Win+Ctrl+Shift+B, or start Windows in safe mode and undo there.
+- If Windows itself misbehaves: run `rstrui` and choose the restore point named Evenframe, if you made one.
+
+The uninstaller offers to put back every Windows setting Evenframe changed.
+
+## What it does not do
+
+It does not overclock, undervolt, empty memory, set process affinity, disable services in bulk, edit boot settings, touch game files or game memory, or turn off Memory Integrity, Defender, the firewall or updates. The Optimize page lists the popular tweaks that were left out, with the reason for each.
+
+CPU temperature is not shown, because reading it needs a kernel driver. Latency figures come from Windows events and leave out the mouse and the monitor, so they are not input-to-photon latency.
+
+## Privacy
+
+There is no account and no telemetry. Without a click, Evenframe contacts only github.com to look for updates and 1.1.1.1 for live ping, and both can be switched off. The network tests contact only the addresses named on their page.
+
+| Place | Contents |
+|---|---|
+| `%LocalAppData%\Evenframe` | Settings, benchmarks, change history, log |
+| `%ProgramData%\Evenframe` | Change history of system-wide settings, writable by administrators only |
+
+Frame capture uses [Intel PresentMon](https://github.com/GameTechDev/PresentMon) 2.6.1 (MIT licence). Evenframe is not affiliated with Intel, NVIDIA, Microsoft or any game.
